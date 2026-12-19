@@ -1,0 +1,966 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Flip the Leaderboard</title>
+<style>
+:root{--ink:#eef0f1;--muted:#a6afba;--dim:#6e7c8b;--bg:#101418;--card:#181f26;--edge:#303b47;--warm:#ff9c73;--cool:#8bd5e8;--lime:#d8ee8a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}main{max-width:780px;padding:38px 22px 60px;margin:auto}.tag, .counts, #scope, .score, footer{font-family:ui-monospace,monospace}.tag{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}h1{font-size:clamp(2.55rem,10vw,5rem);line-height:.94;letter-spacing:-.07em;margin:16px 0 14px}p{line-height:1.52}.intro{color:var(--muted);max-width:510px;margin:0 0 24px}.toolbar,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;font-size:.86rem;font-weight:650;border:1px solid var(--edge);border-radius:8px;padding:10px 12px;color:var(--ink);background:#1b242c;cursor:pointer;min-height:44px}button:hover{border-color:var(--cool)}button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}[aria-pressed=true]{background:#2a3828;border-color:var(--lime);color:var(--lime)}button.prime{background:var(--lime);color:#182210;border-color:var(--lime)}.graph{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:17px 18px;margin-top:18px}.graph h2{font-size:1rem;margin:0}.counts{font-size:.72rem;color:var(--muted);margin:6px 0 20px}.row{margin:0 0 17px}.label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.88rem} .score{white-space:nowrap}.track{height:13px;background:#27323c;border-radius:2px;overflow:hidden;margin-top:5px}.bar{height:100%;background:var(--cool);transition:width 270ms ease}.bar.top{background:var(--warm)}.axis{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)}.old{color:var(--muted);font-size:.72rem;padding-left:6px}.status{margin-top:18px;font-weight:700;line-height:1.4;min-height:44px}.status.em{color:var(--lime)}#scope{font-size:.7rem;color:var(--muted);line-height:1.5}.manual{margin-top:24px;background:#14191e;border:1px solid var(--edge);border-radius:10px;padding:10px 13px}summary{cursor:pointer;padding:7px 0}fieldset{border:0;padding:0;margin:8px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:4px}label{padding:7px 0;font-size:.81rem;overflow-wrap:anywhere}label input{accent-color:var(--lime);margin-right:7px}a{color:var(--cool)}footer{margin-top:24px;color:var(--muted);font-size:.72rem;line-height:1.6}.pill{padding:2px 5px;border:1px solid var(--dim);font-size:.62rem;border-radius:4px;color:var(--warm);margin-left:5px}@media(max-width:390px){main{padding:25px 15px 46px}.graph{padding:13px}.label{font-size:.78rem}.old{display:none}}@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style></head>
+<body><main><div class="tag">trentmeta / benchmark experiments</div><h1>Flip the<br>Leaderboard.</h1>
+<p class="intro">Same model answers. Different winner. Remove a repository from an archived coding benchmark and watch the scores change.</p>
+<div class="toolbar" aria-label="Benchmark panel"><button type="button" id="multi" aria-pressed="true">Multilingual · 300 tasks</button><button type="button" id="verified" aria-pressed="false">Verified · 500 tasks</button></div>
+<section class="graph" aria-labelledby="chart-title"><h2 id="chart-title">Share of remaining tasks solved</h2><div id="counts" class="counts"></div><div id="bars"></div><div class="axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div><div id="status" class="status" role="status"></div></section>
+<div class="actions"><button class="prime" type="button" id="min">Find the smallest flip</button><button type="button" id="fmt">Remove fmt</button><button type="button" id="reset">Reset</button><button type="button" id="receipt">Download receipt</button></div>
+<p id="scope">Exact search: one or two whole repositories. “Smallest” means fewest repositories, then fewest tasks removed. Ties do not count as flips.</p>
+<details class="manual"><summary>Try your own repository mix</summary><fieldset id="groups" aria-label="Repositories to remove"></fieldset></details>
+<footer>Archived February 2026 SWE-bench results. Each panel compares runs on the same task IDs and harness version. This checks sensitivity to task mix, not which model is best today. No models rerun. <a id="source" href="#">Pinned outcome source</a> · <a href="https://github.com/trentmeta/leaderboard-stress-test">Reproduction</a><br>Project direction: Trent (<a href="https://github.com/trentmeta">trentmeta</a>). Analysis and implementation were AI-assisted.</footer>
+</main><script>
+const sort = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+function tally(panel, removed=[]) {
+  const omit = new Set(removed);
+  if (omit.size!==removed.length || removed.some(k=>!Object.hasOwn(panel.groups,k))) throw Error("Unknown or duplicate repository");
+  const sum = Array(panel.models.length+1).fill(0);
+  for (const [k,row] of Object.entries(panel.groups)) if (!omit.has(k)) row.forEach((v,i)=>sum[i]+=v);
+  if (!sum[0]) return null;
+  const ranks=panel.models.map((m,i)=>({id:m.id,solved:sum[i+1]})).sort((a,b)=>b.solved-a.solved||sort(a.id,b.id));
+  const ties=ranks.filter(r=>r.solved===ranks[0].solved).map(r=>r.id);
+  return {tasks:sum[0],winner:ties.length===1?ties[0]:null,ties,ranks};
+}
+function findFlip(panel) {
+  const keys=Object.keys(panel.groups).sort(sort), base=tally(panel), checked={one:0,two:0};
+  if (!base?.winner) return {base,checked,best:null,reason:"No unique original winner"};
+  let best=null;
+  function consider(removed) {
+    checked[removed.length===1?"one":"two"]++;
+    const after=tally(panel,removed);
+    if (!after?.winner || after.winner===base.winner) return;
+    const lost=base.tasks-after.tasks;
+    if (!best || lost<best.lost) best={removed,lost,after};
+  }
+  for (const k of keys) consider([k]);
+  if (best) return {base,best,checked};
+  for (let i=0;i<keys.length;i++) for(let j=i+1;j<keys.length;j++) consider([keys[i],keys[j]]);
+  return {base,best,checked};
+}
+if(typeof module!=="undefined")module.exports={tally,findFlip};
+
+const panels = [
+  {
+    "panel": "multilingual",
+    "source": "https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/multilingual",
+    "commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+    "models": [
+      {
+        "id": "claude-4-5-haiku",
+        "submission": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+        "blob": "d8275d9b5b5e56f43024a320daf4a679b380f5d6"
+      },
+      {
+        "id": "claude-4-5-opus",
+        "submission": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+        "blob": "3470dbcce5c5b63ed6dfad201e15cb1f8e3b01a3"
+      },
+      {
+        "id": "claude-4-5-sonnet",
+        "submission": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+        "blob": "60ec80b84e6ee4c96dd643359bc33c6b4ccaacb2"
+      },
+      {
+        "id": "claude-4-6-opus",
+        "submission": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+        "blob": "c79204b70b796f65b0a3c1929cf558ee85ddd780"
+      },
+      {
+        "id": "deepseek-3-2",
+        "submission": "20260213_mini-v2.0.0a0_deepseek-3-2",
+        "blob": "c5acae7161eef2ae5e23f491b072b019ca714716"
+      },
+      {
+        "id": "gemini-3-flash",
+        "submission": "20260213_mini-v2.0.0a0_gemini-3-flash",
+        "blob": "533797f502c05d72f56fb81c31acff1efceeac1f"
+      },
+      {
+        "id": "gemini-3-pro",
+        "submission": "20260213_mini-v2.0.0a0_gemini-3-pro",
+        "blob": "c1cf1becbbdf01598b9efb7a500369b862ba368c"
+      },
+      {
+        "id": "glm-5",
+        "submission": "20260213_mini-v2.0.0a0_glm-5",
+        "blob": "e5531298c7496986a76607e5cdb317b74d2c4095"
+      },
+      {
+        "id": "gpt-5-2-high",
+        "submission": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+        "blob": "53ae2f90b213d73bbcbc26830d8bcd6cfedb42aa"
+      },
+      {
+        "id": "gpt-5-mini",
+        "submission": "20260213_mini-v2.0.0a0_gpt-5-mini",
+        "blob": "7d60ca4ce6f0404c5ee3714267cba65b2bfc665e"
+      },
+      {
+        "id": "kimi-k2-5",
+        "submission": "20260213_mini-v2.0.0a0_kimi-k2-5",
+        "blob": "a0d37c5f4ae1a089a3450ec766087985d5f7f67d"
+      }
+    ],
+    "groups": {
+      "apache__druid": [
+        5,
+        3,
+        4,
+        4,
+        3,
+        0,
+        3,
+        4,
+        3,
+        3,
+        0,
+        0
+      ],
+      "apache__lucene": [
+        9,
+        6,
+        6,
+        7,
+        7,
+        6,
+        9,
+        7,
+        9,
+        8,
+        6,
+        9
+      ],
+      "astral-sh__ruff": [
+        7,
+        4,
+        5,
+        4,
+        6,
+        3,
+        4,
+        5,
+        5,
+        4,
+        2,
+        4
+      ],
+      "axios__axios": [
+        6,
+        4,
+        5,
+        4,
+        5,
+        3,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4
+      ],
+      "babel__babel": [
+        5,
+        2,
+        3,
+        3,
+        5,
+        2,
+        2,
+        2,
+        4,
+        3,
+        1,
+        2
+      ],
+      "briannesbitt__carbon": [
+        10,
+        8,
+        7,
+        9,
+        8,
+        8,
+        7,
+        7,
+        9,
+        7,
+        6,
+        8
+      ],
+      "burntsushi__ripgrep": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        1,
+        2,
+        2,
+        0,
+        2
+      ],
+      "caddyserver__caddy": [
+        14,
+        7,
+        6,
+        8,
+        6,
+        8,
+        7,
+        6,
+        7,
+        7,
+        4,
+        8
+      ],
+      "facebook__docusaurus": [
+        5,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "faker-ruby__faker": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      "fastlane__fastlane": [
+        7,
+        4,
+        5,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        3,
+        4,
+        4
+      ],
+      "fluent__fluentd": [
+        12,
+        10,
+        10,
+        9,
+        9,
+        8,
+        8,
+        6,
+        8,
+        8,
+        4,
+        9
+      ],
+      "fmtlib__fmt": [
+        11,
+        7,
+        7,
+        7,
+        6,
+        7,
+        10,
+        8,
+        8,
+        6,
+        5,
+        8
+      ],
+      "gin-gonic__gin": [
+        8,
+        3,
+        5,
+        3,
+        5,
+        2,
+        5,
+        4,
+        4,
+        5,
+        3,
+        3
+      ],
+      "gohugoio__hugo": [
+        7,
+        4,
+        6,
+        5,
+        5,
+        6,
+        6,
+        5,
+        6,
+        4,
+        3,
+        7
+      ],
+      "google__gson": [
+        9,
+        4,
+        8,
+        6,
+        4,
+        4,
+        8,
+        4,
+        8,
+        0,
+        3,
+        5
+      ],
+      "hashicorp__terraform": [
+        5,
+        1,
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3
+      ],
+      "immutable-js__immutable-js": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "javaparser__javaparser": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "jekyll__jekyll": [
+        5,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "jordansissel__fpm": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "jqlang__jq": [
+        9,
+        5,
+        4,
+        5,
+        6,
+        4,
+        6,
+        7,
+        5,
+        7,
+        3,
+        5
+      ],
+      "laravel__framework": [
+        13,
+        12,
+        10,
+        12,
+        11,
+        11,
+        11,
+        10,
+        12,
+        11,
+        8,
+        9
+      ],
+      "micropython__micropython": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        3,
+        5,
+        4,
+        5,
+        4,
+        1,
+        4
+      ],
+      "mrdoob__three.js": [
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nlohmann__json": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nushell__nushell": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        4,
+        4,
+        5
+      ],
+      "php-cs-fixer__php-cs-fixer": [
+        10,
+        6,
+        7,
+        5,
+        6,
+        6,
+        5,
+        6,
+        6,
+        5,
+        4,
+        6
+      ],
+      "phpoffice__phpspreadsheet": [
+        10,
+        6,
+        7,
+        6,
+        8,
+        5,
+        7,
+        5,
+        7,
+        7,
+        3,
+        7
+      ],
+      "preactjs__preact": [
+        17,
+        11,
+        15,
+        11,
+        16,
+        9,
+        12,
+        15,
+        10,
+        15,
+        6,
+        12
+      ],
+      "projectlombok__lombok": [
+        17,
+        13,
+        13,
+        12,
+        14,
+        12,
+        12,
+        13,
+        14,
+        13,
+        5,
+        14
+      ],
+      "prometheus__prometheus": [
+        8,
+        5,
+        4,
+        5,
+        4,
+        3,
+        5,
+        4,
+        4,
+        3,
+        3,
+        4
+      ],
+      "reactivex__rxjava": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "redis__redis": [
+        12,
+        7,
+        7,
+        9,
+        8,
+        8,
+        8,
+        9,
+        7,
+        9,
+        4,
+        9
+      ],
+      "rubocop__rubocop": [
+        16,
+        9,
+        9,
+        9,
+        11,
+        13,
+        13,
+        13,
+        11,
+        13,
+        6,
+        12
+      ],
+      "sharkdp__bat": [
+        8,
+        7,
+        7,
+        5,
+        6,
+        4,
+        7,
+        6,
+        4,
+        6,
+        2,
+        4
+      ],
+      "tokio-rs__axum": [
+        7,
+        5,
+        5,
+        5,
+        6,
+        4,
+        6,
+        7,
+        3,
+        7,
+        4,
+        5
+      ],
+      "tokio-rs__tokio": [
+        9,
+        8,
+        8,
+        7,
+        8,
+        5,
+        8,
+        8,
+        8,
+        7,
+        7,
+        8
+      ],
+      "uutils__coreutils": [
+        5,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "valkey-io__valkey": [
+        4,
+        3,
+        4,
+        3,
+        4,
+        3,
+        4,
+        4,
+        3,
+        4,
+        2,
+        3
+      ],
+      "vuejs__core": [
+        5,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "panel": "verified",
+    "source": "https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified",
+    "commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+    "models": [
+      {
+        "id": "claude-4-5-haiku-high",
+        "submission": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+        "blob": "251ca4c02f45e8b109c0749821fa98414064daae"
+      },
+      {
+        "id": "claude-4-5-opus-high",
+        "submission": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+        "blob": "39c730e7216071796617cb9c0a3c034b7c018d57"
+      },
+      {
+        "id": "claude-4-5-sonnet-high",
+        "submission": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+        "blob": "697da24c32b43e81245ac92a741afa39f1b3293b"
+      },
+      {
+        "id": "claude-4-6-opus",
+        "submission": "20260217_mini-v2.0.0_claude-4-6-opus",
+        "blob": "082659fa7078a88eddb71c64b40c4f0e7f192ba2"
+      },
+      {
+        "id": "deepseek-3-2-high",
+        "submission": "20260217_mini-v2.0.0_deepseek-3-2-high",
+        "blob": "ad4a0b8333a866bb11d1849be15a809866fc8191"
+      },
+      {
+        "id": "gemini-3-flash-high",
+        "submission": "20260217_mini-v2.0.0_gemini-3-flash-high",
+        "blob": "092530f4dc7eba8985a485aa1374af53436237d7"
+      },
+      {
+        "id": "glm-5-high",
+        "submission": "20260217_mini-v2.0.0_glm-5-high",
+        "blob": "27bb601b3f59860985dcea4b682ad9a0e2feca5f"
+      },
+      {
+        "id": "gpt-5-2-high",
+        "submission": "20260217_mini-v2.0.0_gpt-5-2-high",
+        "blob": "cfdc6c07ad339e60e6d34b4d9050b85243b1bbc8"
+      },
+      {
+        "id": "gpt-5-mini",
+        "submission": "20260217_mini-v2.0.0_gpt-5-mini",
+        "blob": "22de38049e86540c4d93ddfa2ec6f21664360820"
+      },
+      {
+        "id": "kimi-k2-5-high",
+        "submission": "20260217_mini-v2.0.0_kimi-k2-5-high",
+        "blob": "d76d9549613a46e3ae98fcc727f8129cf9ae66b4"
+      },
+      {
+        "id": "minimax-2-5-high",
+        "submission": "20260217_mini-v2.0.0_minimax-2-5-high",
+        "blob": "c14b9ea51db8dc65ff8fb9ae03366ddbe4906ce5"
+      }
+    ],
+    "groups": {
+      "astropy__astropy": [
+        22,
+        11,
+        14,
+        13,
+        12,
+        12,
+        12,
+        9,
+        12,
+        7,
+        11,
+        13
+      ],
+      "django__django": [
+        231,
+        160,
+        182,
+        173,
+        179,
+        174,
+        185,
+        181,
+        181,
+        142,
+        177,
+        183
+      ],
+      "matplotlib__matplotlib": [
+        34,
+        22,
+        25,
+        23,
+        25,
+        21,
+        25,
+        26,
+        23,
+        16,
+        21,
+        24
+      ],
+      "mwaskom__seaborn": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      "pallets__flask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "psf__requests": [
+        8,
+        4,
+        7,
+        6,
+        6,
+        4,
+        7,
+        8,
+        5,
+        6,
+        5,
+        5
+      ],
+      "pydata__xarray": [
+        22,
+        16,
+        18,
+        17,
+        18,
+        16,
+        18,
+        17,
+        17,
+        12,
+        17,
+        19
+      ],
+      "pylint-dev__pylint": [
+        10,
+        2,
+        2,
+        2,
+        3,
+        2,
+        4,
+        1,
+        3,
+        2,
+        1,
+        2
+      ],
+      "pytest-dev__pytest": [
+        19,
+        15,
+        16,
+        15,
+        15,
+        13,
+        14,
+        13,
+        17,
+        10,
+        11,
+        13
+      ],
+      "scikit-learn__scikit-learn": [
+        32,
+        26,
+        31,
+        28,
+        30,
+        29,
+        28,
+        27,
+        26,
+        24,
+        28,
+        27
+      ],
+      "sphinx-doc__sphinx": [
+        44,
+        26,
+        33,
+        28,
+        31,
+        27,
+        30,
+        31,
+        31,
+        24,
+        31,
+        33
+      ],
+      "sympy__sympy": [
+        75,
+        49,
+        54,
+        50,
+        58,
+        50,
+        55,
+        49,
+        48,
+        36,
+        50,
+        57
+      ]
+    }
+  }
+]
+;
+const byId=id=>document.getElementById(id);
+const display=id=>id.replace(/^claude-(\d)-(\d)-(\w+)(-high)?$/i,(_,a,b,n,h)=>'Claude '+n[0].toUpperCase()+n.slice(1)+' '+a+'.'+b+(h?' (high)':''))
+ .replace(/^gemini-(\d)-(flash|pro)(-high)?$/i,(_,a,n,h)=>'Gemini '+a+' '+n[0].toUpperCase()+n.slice(1)+(h?' (high)':'')).replace('minimax-2-5-high','MiniMax 2.5 (high)').replace('glm-5','GLM-5');
+const short=k=>k.split('__').at(-1);
+let panel=panels[0], chosen=[], outcome=findFlip(panel), note='';
+function draw() {
+ const now=tally(panel,chosen), before=outcome.base, differences=new Map(before.ranks.map(x=>[x.id,x.solved]));
+ const bars=byId('bars');bars.replaceChildren();
+ byId('counts').textContent=now.tasks+' / '+before.tasks+' tasks included  ·  '+(Object.keys(panel.groups).length-chosen.length)+' repositories';
+ const show=now.ranks.slice(0,3);
+ for(const [i,x] of show.entries()) {
+  const row=document.createElement('div');row.className='row';
+  const title=document.createElement('div');title.className='label';
+  const name=document.createElement('span');name.textContent=display(x.id);
+  if(x.id===now.winner){const winner=document.createElement('span');winner.className='pill';winner.textContent='LEADS';name.append(winner)}
+  const score=document.createElement('span');score.className='score';score.textContent=x.solved+'/'+now.tasks;
+  if(chosen.length){const old=document.createElement('span');old.className='old';old.textContent='was '+differences.get(x.id)+'/'+before.tasks;score.append(old)}
+  title.append(name,score);
+  const track=document.createElement('div');track.className='track';track.setAttribute('aria-hidden','true');
+  const bar=document.createElement('div');bar.className='bar'+(x.id===now.winner?' top':'');bar.style.width=(100*x.solved/now.tasks)+'%';track.append(bar);row.append(title,track);bars.append(row);
+ }
+ const status=byId('status'), flip=now.winner && now.winner!==before.winner;
+ status.classList.toggle('em',!!flip);
+ status.textContent=note||(chosen.length?
+   (now.winner?flip?display(now.winner)+' takes the lead. '+(before.tasks-now.tasks)+' tasks removed.':display(now.winner)+' still leads.': 'Tie for first. This does not count as a flip.')
+  : outcome.checked.two ? 'Starts with '+display(before.winner)+'. No single-repository removal changes the winner.' : 'Starts with '+display(before.winner)+'. Try removing one repository.');
+ for(const input of byId('groups').querySelectorAll('input')) input.checked=chosen.includes(input.value);
+ byId('fmt').hidden=panel.panel!=='multilingual';
+ byId('source').href=panel.source;
+}
+function pick(i){
+ panel=panels[i]; chosen=[]; note=''; outcome=findFlip(panel);
+ byId('multi').setAttribute('aria-pressed',String(i===0));byId('verified').setAttribute('aria-pressed',String(i===1));
+ const g=byId('groups');g.replaceChildren();
+ for(const k of Object.keys(panel.groups).sort()){
+  const label=document.createElement('label'), input=document.createElement('input');input.type='checkbox';input.value=k;
+  input.addEventListener('change',()=>{const next=input.checked?[...chosen,k]:chosen.filter(x=>x!==k);note='';if(next.length===Object.keys(panel.groups).length){input.checked=false;note='Keep at least one repository to score the panel.';}else chosen=next;draw()});
+  label.append(input,' '+short(k)+' · '+panel.groups[k][0]);g.append(label);
+ }
+ draw();
+}
+byId('multi').onclick=()=>pick(0);byId('verified').onclick=()=>pick(1);
+byId('fmt').onclick=()=>{chosen=['fmtlib__fmt'];note='';draw()};
+byId('reset').onclick=()=>{chosen=[];note='';draw()};
+byId('min').onclick=()=>{if(outcome.best){chosen=[...outcome.best.removed];note='Smallest flip: remove '+chosen.map(short).join(' + ')+'. '+outcome.best.lost+' tasks removed.'}else note='No strict winner change after testing all one- and two-repository removals.';draw()};
+byId('receipt').onclick=()=>{
+ const payload={project:'Flip the Leaderboard',attribution:'Trent (trentmeta), AI-assisted',metric:'Number solved among retained tasks; ties separated',panel,removed:chosen,baseline:outcome.base,recomputed:tally(panel,chosen),minimum:outcome,limits:'Archived outcomes, no reruns. Minimum over at most two whole repositories, ordered by number of repositories then number of tasks.'};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'})), a=document.createElement('a');a.href=url;a.download='flip-receipt-'+panel.panel+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+pick(0);
+</script></body></html>

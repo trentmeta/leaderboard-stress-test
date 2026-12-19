@@ -2,6 +2,10 @@
 
 How much does changing the mix of repositories change the winner of a coding benchmark? This checker keeps model outcomes fixed and exhaustively removes zero, one, or two whole repositories from a paired panel. It reports outright changes separately from ties. It also scores each remaining repository equally as a separate sensitivity check. It does not infer confidence intervals, causality, contamination, or a model's performance on new repositories.
 
+## Interactive demo: Flip the Leaderboard
+
+[Download the standalone HTML](https://raw.githubusercontent.com/trentmeta/leaderboard-stress-test/main/demo/flip-the-leaderboard/dist/index.html) and open it in a browser. On the frozen Multilingual panel, removing Gson's nine tasks turns Gemini's 218–216 lead into a 212–210 lead for Claude. On Verified, no single repository removal changes the winner. [Demo source, limits and replay commands](demo/flip-the-leaderboard/README.md).
+
 ## Reproduce
 
 Python 3, standard library only. The download step requires access to GitHub; the checker and tests run offline. The ZIP contains code, source coordinates, and aggregate outputs, not task-level inputs.
@@ -43,7 +47,7 @@ Pinned source: [SWE-bench/experiments at 40f164d](https://github.com/SWE-bench/e
 
 Related work: [SWE-bench issue #623](https://github.com/SWE-bench/SWE-bench/issues/623) shows sensitivity to random task splits; [Vergopoulos et al., ICML 2025](https://proceedings.mlr.press/v267/vergopoulos25a.html) discusses repository concentration. This artifact tests whole-repository sensitivity for two frozen panels; it does not claim a new statistical method, first discovery, or comprehensive prior-art search.
 
-Project direction: Trent (trentmeta). Code, data checks and drafting were AI-assisted. Credit to the SWE-bench team and submission authors for publishing the benchmark and outcome artifacts. Private review draft; no endorsement implied.
+Project direction: Trent (trentmeta). Code, data checks and drafting were AI-assisted. Credit to the SWE-bench team and submission authors for publishing the benchmark and outcome artifacts. No endorsement implied.
 
 ## Smallest reweighting that changes the result
 

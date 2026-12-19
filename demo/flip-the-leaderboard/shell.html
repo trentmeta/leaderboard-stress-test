@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Flip the Leaderboard</title>
+<style>
+:root{--ink:#eef0f1;--muted:#a6afba;--dim:#6e7c8b;--bg:#101418;--card:#181f26;--edge:#303b47;--warm:#ff9c73;--cool:#8bd5e8;--lime:#d8ee8a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}main{max-width:780px;padding:38px 22px 60px;margin:auto}.tag, .counts, #scope, .score, footer{font-family:ui-monospace,monospace}.tag{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}h1{font-size:clamp(2.55rem,10vw,5rem);line-height:.94;letter-spacing:-.07em;margin:16px 0 14px}p{line-height:1.52}.intro{color:var(--muted);max-width:510px;margin:0 0 24px}.toolbar,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;font-size:.86rem;font-weight:650;border:1px solid var(--edge);border-radius:8px;padding:10px 12px;color:var(--ink);background:#1b242c;cursor:pointer;min-height:44px}button:hover{border-color:var(--cool)}button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}[aria-pressed=true]{background:#2a3828;border-color:var(--lime);color:var(--lime)}button.prime{background:var(--lime);color:#182210;border-color:var(--lime)}.graph{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:17px 18px;margin-top:18px}.graph h2{font-size:1rem;margin:0}.counts{font-size:.72rem;color:var(--muted);margin:6px 0 20px}.row{margin:0 0 17px}.label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.88rem} .score{white-space:nowrap}.track{height:13px;background:#27323c;border-radius:2px;overflow:hidden;margin-top:5px}.bar{height:100%;background:var(--cool);transition:width 270ms ease}.bar.top{background:var(--warm)}.axis{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)}.old{color:var(--muted);font-size:.72rem;padding-left:6px}.status{margin-top:18px;font-weight:700;line-height:1.4;min-height:44px}.status.em{color:var(--lime)}#scope{font-size:.7rem;color:var(--muted);line-height:1.5}.manual{margin-top:24px;background:#14191e;border:1px solid var(--edge);border-radius:10px;padding:10px 13px}summary{cursor:pointer;padding:7px 0}fieldset{border:0;padding:0;margin:8px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:4px}label{padding:7px 0;font-size:.81rem;overflow-wrap:anywhere}label input{accent-color:var(--lime);margin-right:7px}a{color:var(--cool)}footer{margin-top:24px;color:var(--muted);font-size:.72rem;line-height:1.6}.pill{padding:2px 5px;border:1px solid var(--dim);font-size:.62rem;border-radius:4px;color:var(--warm);margin-left:5px}@media(max-width:390px){main{padding:25px 15px 46px}.graph{padding:13px}.label{font-size:.78rem}.old{display:none}}@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style></head>
+<body><main><div class="tag">trentmeta / benchmark experiments</div><h1>Flip the<br>Leaderboard.</h1>
+<p class="intro">Same model answers. Different winner. Remove a repository from an archived coding benchmark and watch the scores change.</p>
+<div class="toolbar" aria-label="Benchmark panel"><button type="button" id="multi" aria-pressed="true">Multilingual · 300 tasks</button><button type="button" id="verified" aria-pressed="false">Verified · 500 tasks</button></div>
+<section class="graph" aria-labelledby="chart-title"><h2 id="chart-title">Share of remaining tasks solved</h2><div id="counts" class="counts"></div><div id="bars"></div><div class="axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div><div id="status" class="status" role="status"></div></section>
+<div class="actions"><button class="prime" type="button" id="min">Find the smallest flip</button><button type="button" id="fmt">Remove fmt</button><button type="button" id="reset">Reset</button><button type="button" id="receipt">Download receipt</button></div>
+<p id="scope">Exact search: one or two whole repositories. “Smallest” means fewest repositories, then fewest tasks removed. Ties do not count as flips.</p>
+<details class="manual"><summary>Try your own repository mix</summary><fieldset id="groups" aria-label="Repositories to remove"></fieldset></details>
+<footer>Archived February 2026 SWE-bench results. Each panel compares runs on the same task IDs and harness version. This checks sensitivity to task mix, not which model is best today. No models rerun. <a id="source" href="#">Pinned outcome source</a> · <a href="https://github.com/trentmeta/leaderboard-stress-test">Reproduction</a><br>Project direction: Trent (<a href="https://github.com/trentmeta">trentmeta</a>). Analysis and implementation were AI-assisted.</footer>
+</main><script>
+/*CORE*/
+/*DATA*/
+const byId=id=>document.getElementById(id);
+const display=id=>id.replace(/^claude-(\d)-(\d)-(\w+)(-high)?$/i,(_,a,b,n,h)=>'Claude '+n[0].toUpperCase()+n.slice(1)+' '+a+'.'+b+(h?' (high)':''))
+ .replace(/^gemini-(\d)-(flash|pro)(-high)?$/i,(_,a,n,h)=>'Gemini '+a+' '+n[0].toUpperCase()+n.slice(1)+(h?' (high)':'')).replace('minimax-2-5-high','MiniMax 2.5 (high)').replace('glm-5','GLM-5');
+const short=k=>k.split('__').at(-1);
+let panel=panels[0], chosen=[], outcome=findFlip(panel), note='';
+function draw() {
+ const now=tally(panel,chosen), before=outcome.base, differences=new Map(before.ranks.map(x=>[x.id,x.solved]));
+ const bars=byId('bars');bars.replaceChildren();
+ byId('counts').textContent=now.tasks+' / '+before.tasks+' tasks included  ·  '+(Object.keys(panel.groups).length-chosen.length)+' repositories';
+ const show=now.ranks.slice(0,3);
+ for(const [i,x] of show.entries()) {
+  const row=document.createElement('div');row.className='row';
+  const title=document.createElement('div');title.className='label';
+  const name=document.createElement('span');name.textContent=display(x.id);
+  if(x.id===now.winner){const winner=document.createElement('span');winner.className='pill';winner.textContent='LEADS';name.append(winner)}
+  const score=document.createElement('span');score.className='score';score.textContent=x.solved+'/'+now.tasks;
+  if(chosen.length){const old=document.createElement('span');old.className='old';old.textContent='was '+differences.get(x.id)+'/'+before.tasks;score.append(old)}
+  title.append(name,score);
+  const track=document.createElement('div');track.className='track';track.setAttribute('aria-hidden','true');
+  const bar=document.createElement('div');bar.className='bar'+(x.id===now.winner?' top':'');bar.style.width=(100*x.solved/now.tasks)+'%';track.append(bar);row.append(title,track);bars.append(row);
+ }
+ const status=byId('status'), flip=now.winner && now.winner!==before.winner;
+ status.classList.toggle('em',!!flip);
+ status.textContent=note||(chosen.length?
+   (now.winner?flip?display(now.winner)+' takes the lead. '+(before.tasks-now.tasks)+' tasks removed.':display(now.winner)+' still leads.': 'Tie for first. This does not count as a flip.')
+  : outcome.checked.two ? 'Starts with '+display(before.winner)+'. No single-repository removal changes the winner.' : 'Starts with '+display(before.winner)+'. Try removing one repository.');
+ for(const input of byId('groups').querySelectorAll('input')) input.checked=chosen.includes(input.value);
+ byId('fmt').hidden=panel.panel!=='multilingual';
+ byId('source').href=panel.source;
+}
+function pick(i){
+ panel=panels[i]; chosen=[]; note=''; outcome=findFlip(panel);
+ byId('multi').setAttribute('aria-pressed',String(i===0));byId('verified').setAttribute('aria-pressed',String(i===1));
+ const g=byId('groups');g.replaceChildren();
+ for(const k of Object.keys(panel.groups).sort()){
+  const label=document.createElement('label'), input=document.createElement('input');input.type='checkbox';input.value=k;
+  input.addEventListener('change',()=>{const next=input.checked?[...chosen,k]:chosen.filter(x=>x!==k);note='';if(next.length===Object.keys(panel.groups).length){input.checked=false;note='Keep at least one repository to score the panel.';}else chosen=next;draw()});
+  label.append(input,' '+short(k)+' · '+panel.groups[k][0]);g.append(label);
+ }
+ draw();
+}
+byId('multi').onclick=()=>pick(0);byId('verified').onclick=()=>pick(1);
+byId('fmt').onclick=()=>{chosen=['fmtlib__fmt'];note='';draw()};
+byId('reset').onclick=()=>{chosen=[];note='';draw()};
+byId('min').onclick=()=>{if(outcome.best){chosen=[...outcome.best.removed];note='Smallest flip: remove '+chosen.map(short).join(' + ')+'. '+outcome.best.lost+' tasks removed.'}else note='No strict winner change after testing all one- and two-repository removals.';draw()};
+byId('receipt').onclick=()=>{
+ const payload={project:'Flip the Leaderboard',attribution:'Trent (trentmeta), AI-assisted',metric:'Number solved among retained tasks; ties separated',panel,removed:chosen,baseline:outcome.base,recomputed:tally(panel,chosen),minimum:outcome,limits:'Archived outcomes, no reruns. Minimum over at most two whole repositories, ordered by number of repositories then number of tasks.'};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'})), a=document.createElement('a');a.href=url;a.download='flip-receipt-'+panel.panel+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+pick(0);
+</script></body></html>
