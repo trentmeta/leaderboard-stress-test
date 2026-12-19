@@ -1,0 +1,264 @@
+{
+  "status": "tested",
+  "instances": 500,
+  "groups": 12,
+  "models": [
+    "claude-4-5-haiku-high",
+    "claude-4-5-opus-high",
+    "claude-4-5-sonnet-high",
+    "claude-4-6-opus",
+    "deepseek-3-2-high",
+    "gemini-3-flash-high",
+    "glm-5-high",
+    "gpt-5-2-high",
+    "gpt-5-mini",
+    "kimi-k2-5-high",
+    "minimax-2-5-high"
+  ],
+  "max_delete": 2,
+  "methods": {
+    "task_weighted": {
+      "baseline": {
+        "leaders": [
+          "claude-4-5-opus-high"
+        ],
+        "scores": {
+          "claude-4-5-haiku-high": {
+            "score": "333/500",
+            "rank": 10
+          },
+          "claude-4-5-opus-high": {
+            "score": "96/125",
+            "rank": 1
+          },
+          "claude-4-5-sonnet-high": {
+            "score": "357/500",
+            "rank": 7
+          },
+          "claude-4-6-opus": {
+            "score": "189/250",
+            "rank": 4
+          },
+          "deepseek-3-2-high": {
+            "score": "7/10",
+            "rank": 9
+          },
+          "gemini-3-flash-high": {
+            "score": "379/500",
+            "rank": 2
+          },
+          "glm-5-high": {
+            "score": "91/125",
+            "rank": 5
+          },
+          "gpt-5-2-high": {
+            "score": "91/125",
+            "rank": 5
+          },
+          "gpt-5-mini": {
+            "score": "281/500",
+            "rank": 11
+          },
+          "kimi-k2-5-high": {
+            "score": "177/250",
+            "rank": 8
+          },
+          "minimax-2-5-high": {
+            "score": "379/500",
+            "rank": 2
+          }
+        }
+      },
+      "deletion_levels": [
+        {
+          "deletions": 0,
+          "status": "tested",
+          "counts": {
+            "tested": 1,
+            "unique_flip": 0,
+            "tie": 0,
+            "unique_preserved": 1,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": null,
+            "tie": null,
+            "unique_after_baseline_tie": null
+          }
+        },
+        {
+          "deletions": 1,
+          "status": "tested",
+          "counts": {
+            "tested": 12,
+            "unique_flip": 0,
+            "tie": 0,
+            "unique_preserved": 12,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": null,
+            "tie": null,
+            "unique_after_baseline_tie": null
+          }
+        },
+        {
+          "deletions": 2,
+          "status": "tested",
+          "counts": {
+            "tested": 66,
+            "unique_flip": 3,
+            "tie": 5,
+            "unique_preserved": 58,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": {
+              "removed": [
+                "psf__requests",
+                "scikit-learn__scikit-learn"
+              ],
+              "leaders": [
+                "minimax-2-5-high"
+              ]
+            },
+            "tie": {
+              "removed": [
+                "astropy__astropy",
+                "scikit-learn__scikit-learn"
+              ],
+              "leaders": [
+                "claude-4-5-opus-high",
+                "gemini-3-flash-high",
+                "minimax-2-5-high"
+              ]
+            },
+            "unique_after_baseline_tie": null
+          }
+        }
+      ],
+      "minimum_unique_flip_deletions": 2,
+      "unique_flip_defined": true
+    },
+    "equal_group": {
+      "baseline": {
+        "leaders": [
+          "claude-4-5-opus-high"
+        ],
+        "scores": {
+          "claude-4-5-haiku-high": {
+            "score": "75739043/119380800",
+            "rank": 10
+          },
+          "claude-4-5-opus-high": {
+            "score": "75325649/102326400",
+            "rank": 1
+          },
+          "claude-4-5-sonnet-high": {
+            "score": "8164183/11938080",
+            "rank": 4
+          },
+          "claude-4-6-opus": {
+            "score": "242601923/358142400",
+            "rank": 6
+          },
+          "deepseek-3-2-high": {
+            "score": "92094941/143256960",
+            "rank": 8
+          },
+          "gemini-3-flash-high": {
+            "score": "12239203/17907120",
+            "rank": 5
+          },
+          "glm-5-high": {
+            "score": "54490127/79587200",
+            "rank": 3
+          },
+          "gpt-5-2-high": {
+            "score": "231449063/358142400",
+            "rank": 7
+          },
+          "gpt-5-mini": {
+            "score": "2272547/4069800",
+            "rank": 11
+          },
+          "kimi-k2-5-high": {
+            "score": "11500501/17907120",
+            "rank": 9
+          },
+          "minimax-2-5-high": {
+            "score": "175402153/238761600",
+            "rank": 2
+          }
+        }
+      },
+      "deletion_levels": [
+        {
+          "deletions": 0,
+          "status": "tested",
+          "counts": {
+            "tested": 1,
+            "unique_flip": 0,
+            "tie": 0,
+            "unique_preserved": 1,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": null,
+            "tie": null,
+            "unique_after_baseline_tie": null
+          }
+        },
+        {
+          "deletions": 1,
+          "status": "tested",
+          "counts": {
+            "tested": 12,
+            "unique_flip": 5,
+            "tie": 0,
+            "unique_preserved": 7,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": {
+              "removed": [
+                "astropy__astropy"
+              ],
+              "leaders": [
+                "minimax-2-5-high"
+              ]
+            },
+            "tie": null,
+            "unique_after_baseline_tie": null
+          }
+        },
+        {
+          "deletions": 2,
+          "status": "tested",
+          "counts": {
+            "tested": 66,
+            "unique_flip": 36,
+            "tie": 0,
+            "unique_preserved": 30,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": {
+              "removed": [
+                "astropy__astropy",
+                "django__django"
+              ],
+              "leaders": [
+                "minimax-2-5-high"
+              ]
+            },
+            "tie": null,
+            "unique_after_baseline_tie": null
+          }
+        }
+      ],
+      "minimum_unique_flip_deletions": 1,
+      "unique_flip_defined": true
+    }
+  }
+}

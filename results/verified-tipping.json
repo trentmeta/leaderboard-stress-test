@@ -1,0 +1,632 @@
+{
+  "status": "tested",
+  "relative_cap": null,
+  "leader": "claude-4-5-opus-high",
+  "baseline_weights": {
+    "astropy__astropy": "11/250",
+    "django__django": "231/500",
+    "matplotlib__matplotlib": "17/250",
+    "mwaskom__seaborn": "1/250",
+    "pallets__flask": "1/500",
+    "psf__requests": "2/125",
+    "pydata__xarray": "11/250",
+    "pylint-dev__pylint": "1/50",
+    "pytest-dev__pytest": "19/500",
+    "scikit-learn__scikit-learn": "8/125",
+    "sphinx-doc__sphinx": "11/125",
+    "sympy__sympy": "3/20"
+  },
+  "nearest_loss_of_unique_lead": {
+    "competitor": "minimax-2-5-high",
+    "minimum_group_gap": "-1/2",
+    "strict_reversal_possible": true,
+    "status": "tie_reachable",
+    "tie_threshold_tv": "1/75",
+    "strict_reversal_infimum_tv": "1/75",
+    "witness_weights": {
+      "astropy__astropy": "11/250",
+      "django__django": "231/500",
+      "matplotlib__matplotlib": "17/250",
+      "mwaskom__seaborn": "13/750",
+      "pallets__flask": "1/500",
+      "psf__requests": "1/375",
+      "pydata__xarray": "11/250",
+      "pylint-dev__pylint": "1/50",
+      "pytest-dev__pytest": "19/500",
+      "scikit-learn__scikit-learn": "8/125",
+      "sphinx-doc__sphinx": "11/125",
+      "sympy__sympy": "3/20"
+    },
+    "transfers": [
+      {
+        "source": "psf__requests",
+        "destination": "mwaskom__seaborn",
+        "mass": "1/75"
+      }
+    ],
+    "receiving_group_size": 2
+  },
+  "closest_strict_reversal_infimum": {
+    "competitor": "minimax-2-5-high",
+    "minimum_group_gap": "-1/2",
+    "strict_reversal_possible": true,
+    "status": "tie_reachable",
+    "tie_threshold_tv": "1/75",
+    "strict_reversal_infimum_tv": "1/75",
+    "witness_weights": {
+      "astropy__astropy": "11/250",
+      "django__django": "231/500",
+      "matplotlib__matplotlib": "17/250",
+      "mwaskom__seaborn": "13/750",
+      "pallets__flask": "1/500",
+      "psf__requests": "1/375",
+      "pydata__xarray": "11/250",
+      "pylint-dev__pylint": "1/50",
+      "pytest-dev__pytest": "19/500",
+      "scikit-learn__scikit-learn": "8/125",
+      "sphinx-doc__sphinx": "11/125",
+      "sympy__sympy": "3/20"
+    },
+    "transfers": [
+      {
+        "source": "psf__requests",
+        "destination": "mwaskom__seaborn",
+        "mass": "1/75"
+      }
+    ],
+    "receiving_group_size": 2
+  },
+  "per_competitor": [
+    {
+      "competitor": "claude-4-5-haiku-high",
+      "minimum_group_gap": "0",
+      "strict_reversal_possible": false,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "487/500",
+      "strict_reversal_infimum_tv": null,
+      "witness_weights": {
+        "astropy__astropy": "0",
+        "django__django": "0",
+        "matplotlib__matplotlib": "0",
+        "mwaskom__seaborn": "489/500",
+        "pallets__flask": "1/500",
+        "psf__requests": "0",
+        "pydata__xarray": "0",
+        "pylint-dev__pylint": "1/50",
+        "pytest-dev__pytest": "0",
+        "scikit-learn__scikit-learn": "0",
+        "sphinx-doc__sphinx": "0",
+        "sympy__sympy": "0"
+      },
+      "transfers": [
+        {
+          "source": "psf__requests",
+          "destination": "mwaskom__seaborn",
+          "mass": "2/125"
+        },
+        {
+          "source": "sphinx-doc__sphinx",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/125"
+        },
+        {
+          "source": "scikit-learn__scikit-learn",
+          "destination": "mwaskom__seaborn",
+          "mass": "8/125"
+        },
+        {
+          "source": "astropy__astropy",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "django__django",
+          "destination": "mwaskom__seaborn",
+          "mass": "231/500"
+        },
+        {
+          "source": "pydata__xarray",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "matplotlib__matplotlib",
+          "destination": "mwaskom__seaborn",
+          "mass": "17/250"
+        },
+        {
+          "source": "sympy__sympy",
+          "destination": "mwaskom__seaborn",
+          "mass": "3/20"
+        },
+        {
+          "source": "pytest-dev__pytest",
+          "destination": "mwaskom__seaborn",
+          "mass": "19/500"
+        }
+      ],
+      "receiving_group_size": 2
+    },
+    {
+      "competitor": "claude-4-5-sonnet-high",
+      "minimum_group_gap": "0",
+      "strict_reversal_possible": false,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "487/500",
+      "strict_reversal_infimum_tv": null,
+      "witness_weights": {
+        "astropy__astropy": "0",
+        "django__django": "0",
+        "matplotlib__matplotlib": "0",
+        "mwaskom__seaborn": "489/500",
+        "pallets__flask": "1/500",
+        "psf__requests": "0",
+        "pydata__xarray": "0",
+        "pylint-dev__pylint": "1/50",
+        "pytest-dev__pytest": "0",
+        "scikit-learn__scikit-learn": "0",
+        "sphinx-doc__sphinx": "0",
+        "sympy__sympy": "0"
+      },
+      "transfers": [
+        {
+          "source": "psf__requests",
+          "destination": "mwaskom__seaborn",
+          "mass": "2/125"
+        },
+        {
+          "source": "sphinx-doc__sphinx",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/125"
+        },
+        {
+          "source": "scikit-learn__scikit-learn",
+          "destination": "mwaskom__seaborn",
+          "mass": "8/125"
+        },
+        {
+          "source": "matplotlib__matplotlib",
+          "destination": "mwaskom__seaborn",
+          "mass": "17/250"
+        },
+        {
+          "source": "sympy__sympy",
+          "destination": "mwaskom__seaborn",
+          "mass": "3/20"
+        },
+        {
+          "source": "pytest-dev__pytest",
+          "destination": "mwaskom__seaborn",
+          "mass": "19/500"
+        },
+        {
+          "source": "astropy__astropy",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "pydata__xarray",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "django__django",
+          "destination": "mwaskom__seaborn",
+          "mass": "231/500"
+        }
+      ],
+      "receiving_group_size": 2
+    },
+    {
+      "competitor": "claude-4-6-opus",
+      "minimum_group_gap": "-1/10",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "9/175",
+      "strict_reversal_infimum_tv": "9/175",
+      "witness_weights": {
+        "astropy__astropy": "11/875",
+        "django__django": "231/500",
+        "matplotlib__matplotlib": "17/250",
+        "mwaskom__seaborn": "0",
+        "pallets__flask": "1/500",
+        "psf__requests": "0",
+        "pydata__xarray": "11/250",
+        "pylint-dev__pylint": "1/14",
+        "pytest-dev__pytest": "19/500",
+        "scikit-learn__scikit-learn": "8/125",
+        "sphinx-doc__sphinx": "11/125",
+        "sympy__sympy": "3/20"
+      },
+      "transfers": [
+        {
+          "source": "mwaskom__seaborn",
+          "destination": "pylint-dev__pylint",
+          "mass": "1/250"
+        },
+        {
+          "source": "psf__requests",
+          "destination": "pylint-dev__pylint",
+          "mass": "2/125"
+        },
+        {
+          "source": "astropy__astropy",
+          "destination": "pylint-dev__pylint",
+          "mass": "11/350"
+        }
+      ],
+      "receiving_group_size": 10
+    },
+    {
+      "competitor": "deepseek-3-2-high",
+      "minimum_group_gap": "0",
+      "strict_reversal_possible": false,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "487/500",
+      "strict_reversal_infimum_tv": null,
+      "witness_weights": {
+        "astropy__astropy": "0",
+        "django__django": "0",
+        "matplotlib__matplotlib": "0",
+        "mwaskom__seaborn": "489/500",
+        "pallets__flask": "1/500",
+        "psf__requests": "0",
+        "pydata__xarray": "0",
+        "pylint-dev__pylint": "1/50",
+        "pytest-dev__pytest": "0",
+        "scikit-learn__scikit-learn": "0",
+        "sphinx-doc__sphinx": "0",
+        "sympy__sympy": "0"
+      },
+      "transfers": [
+        {
+          "source": "psf__requests",
+          "destination": "mwaskom__seaborn",
+          "mass": "2/125"
+        },
+        {
+          "source": "pytest-dev__pytest",
+          "destination": "mwaskom__seaborn",
+          "mass": "19/500"
+        },
+        {
+          "source": "sphinx-doc__sphinx",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/125"
+        },
+        {
+          "source": "matplotlib__matplotlib",
+          "destination": "mwaskom__seaborn",
+          "mass": "17/250"
+        },
+        {
+          "source": "astropy__astropy",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "pydata__xarray",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "scikit-learn__scikit-learn",
+          "destination": "mwaskom__seaborn",
+          "mass": "8/125"
+        },
+        {
+          "source": "sympy__sympy",
+          "destination": "mwaskom__seaborn",
+          "mass": "3/20"
+        },
+        {
+          "source": "django__django",
+          "destination": "mwaskom__seaborn",
+          "mass": "231/500"
+        }
+      ],
+      "receiving_group_size": 2
+    },
+    {
+      "competitor": "gemini-3-flash-high",
+      "minimum_group_gap": "-1/5",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "4/145",
+      "strict_reversal_infimum_tv": "4/145",
+      "witness_weights": {
+        "astropy__astropy": "11/250",
+        "django__django": "231/500",
+        "matplotlib__matplotlib": "17/250",
+        "mwaskom__seaborn": "0",
+        "pallets__flask": "1/500",
+        "psf__requests": "2/125",
+        "pydata__xarray": "11/250",
+        "pylint-dev__pylint": "69/1450",
+        "pytest-dev__pytest": "209/14500",
+        "scikit-learn__scikit-learn": "8/125",
+        "sphinx-doc__sphinx": "11/125",
+        "sympy__sympy": "3/20"
+      },
+      "transfers": [
+        {
+          "source": "mwaskom__seaborn",
+          "destination": "pylint-dev__pylint",
+          "mass": "1/250"
+        },
+        {
+          "source": "pytest-dev__pytest",
+          "destination": "pylint-dev__pylint",
+          "mass": "171/7250"
+        }
+      ],
+      "receiving_group_size": 10
+    },
+    {
+      "competitor": "glm-5-high",
+      "minimum_group_gap": "-1/8",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "137/1000",
+      "strict_reversal_infimum_tv": "137/1000",
+      "witness_weights": {
+        "astropy__astropy": "0",
+        "django__django": "231/500",
+        "matplotlib__matplotlib": "17/250",
+        "mwaskom__seaborn": "1/250",
+        "pallets__flask": "1/500",
+        "psf__requests": "153/1000",
+        "pydata__xarray": "11/250",
+        "pylint-dev__pylint": "1/50",
+        "pytest-dev__pytest": "0",
+        "scikit-learn__scikit-learn": "9/1000",
+        "sphinx-doc__sphinx": "11/125",
+        "sympy__sympy": "3/20"
+      },
+      "transfers": [
+        {
+          "source": "astropy__astropy",
+          "destination": "psf__requests",
+          "mass": "11/250"
+        },
+        {
+          "source": "pytest-dev__pytest",
+          "destination": "psf__requests",
+          "mass": "19/500"
+        },
+        {
+          "source": "scikit-learn__scikit-learn",
+          "destination": "psf__requests",
+          "mass": "11/200"
+        }
+      ],
+      "receiving_group_size": 8
+    },
+    {
+      "competitor": "gpt-5-2-high",
+      "minimum_group_gap": "-1/10",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "21/125",
+      "strict_reversal_infimum_tv": "21/125",
+      "witness_weights": {
+        "astropy__astropy": "0",
+        "django__django": "231/500",
+        "matplotlib__matplotlib": "17/250",
+        "mwaskom__seaborn": "0",
+        "pallets__flask": "1/500",
+        "psf__requests": "0",
+        "pydata__xarray": "11/250",
+        "pylint-dev__pylint": "47/250",
+        "pytest-dev__pytest": "19/500",
+        "scikit-learn__scikit-learn": "0",
+        "sphinx-doc__sphinx": "11/125",
+        "sympy__sympy": "11/100"
+      },
+      "transfers": [
+        {
+          "source": "mwaskom__seaborn",
+          "destination": "pylint-dev__pylint",
+          "mass": "1/250"
+        },
+        {
+          "source": "psf__requests",
+          "destination": "pylint-dev__pylint",
+          "mass": "2/125"
+        },
+        {
+          "source": "scikit-learn__scikit-learn",
+          "destination": "pylint-dev__pylint",
+          "mass": "8/125"
+        },
+        {
+          "source": "astropy__astropy",
+          "destination": "pylint-dev__pylint",
+          "mass": "11/250"
+        },
+        {
+          "source": "sympy__sympy",
+          "destination": "pylint-dev__pylint",
+          "mass": "1/25"
+        }
+      ],
+      "receiving_group_size": 10
+    },
+    {
+      "competitor": "gpt-5-mini",
+      "minimum_group_gap": "0",
+      "strict_reversal_possible": false,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "487/500",
+      "strict_reversal_infimum_tv": null,
+      "witness_weights": {
+        "astropy__astropy": "0",
+        "django__django": "0",
+        "matplotlib__matplotlib": "0",
+        "mwaskom__seaborn": "489/500",
+        "pallets__flask": "1/500",
+        "psf__requests": "0",
+        "pydata__xarray": "0",
+        "pylint-dev__pylint": "1/50",
+        "pytest-dev__pytest": "0",
+        "scikit-learn__scikit-learn": "0",
+        "sphinx-doc__sphinx": "0",
+        "sympy__sympy": "0"
+      },
+      "transfers": [
+        {
+          "source": "astropy__astropy",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "pytest-dev__pytest",
+          "destination": "mwaskom__seaborn",
+          "mass": "19/500"
+        },
+        {
+          "source": "pydata__xarray",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "matplotlib__matplotlib",
+          "destination": "mwaskom__seaborn",
+          "mass": "17/250"
+        },
+        {
+          "source": "sympy__sympy",
+          "destination": "mwaskom__seaborn",
+          "mass": "3/20"
+        },
+        {
+          "source": "scikit-learn__scikit-learn",
+          "destination": "mwaskom__seaborn",
+          "mass": "8/125"
+        },
+        {
+          "source": "sphinx-doc__sphinx",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/125"
+        },
+        {
+          "source": "django__django",
+          "destination": "mwaskom__seaborn",
+          "mass": "231/500"
+        },
+        {
+          "source": "psf__requests",
+          "destination": "mwaskom__seaborn",
+          "mass": "2/125"
+        }
+      ],
+      "receiving_group_size": 2
+    },
+    {
+      "competitor": "kimi-k2-5-high",
+      "minimum_group_gap": "0",
+      "strict_reversal_possible": false,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "497/500",
+      "strict_reversal_infimum_tv": null,
+      "witness_weights": {
+        "astropy__astropy": "0",
+        "django__django": "0",
+        "matplotlib__matplotlib": "0",
+        "mwaskom__seaborn": "499/500",
+        "pallets__flask": "1/500",
+        "psf__requests": "0",
+        "pydata__xarray": "0",
+        "pylint-dev__pylint": "0",
+        "pytest-dev__pytest": "0",
+        "scikit-learn__scikit-learn": "0",
+        "sphinx-doc__sphinx": "0",
+        "sympy__sympy": "0"
+      },
+      "transfers": [
+        {
+          "source": "pytest-dev__pytest",
+          "destination": "mwaskom__seaborn",
+          "mass": "19/500"
+        },
+        {
+          "source": "psf__requests",
+          "destination": "mwaskom__seaborn",
+          "mass": "2/125"
+        },
+        {
+          "source": "astropy__astropy",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "matplotlib__matplotlib",
+          "destination": "mwaskom__seaborn",
+          "mass": "17/250"
+        },
+        {
+          "source": "pylint-dev__pylint",
+          "destination": "mwaskom__seaborn",
+          "mass": "1/50"
+        },
+        {
+          "source": "scikit-learn__scikit-learn",
+          "destination": "mwaskom__seaborn",
+          "mass": "8/125"
+        },
+        {
+          "source": "sympy__sympy",
+          "destination": "mwaskom__seaborn",
+          "mass": "3/20"
+        },
+        {
+          "source": "pydata__xarray",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/250"
+        },
+        {
+          "source": "sphinx-doc__sphinx",
+          "destination": "mwaskom__seaborn",
+          "mass": "11/125"
+        },
+        {
+          "source": "django__django",
+          "destination": "mwaskom__seaborn",
+          "mass": "231/500"
+        }
+      ],
+      "receiving_group_size": 2
+    },
+    {
+      "competitor": "minimax-2-5-high",
+      "minimum_group_gap": "-1/2",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "1/75",
+      "strict_reversal_infimum_tv": "1/75",
+      "witness_weights": {
+        "astropy__astropy": "11/250",
+        "django__django": "231/500",
+        "matplotlib__matplotlib": "17/250",
+        "mwaskom__seaborn": "13/750",
+        "pallets__flask": "1/500",
+        "psf__requests": "1/375",
+        "pydata__xarray": "11/250",
+        "pylint-dev__pylint": "1/50",
+        "pytest-dev__pytest": "19/500",
+        "scikit-learn__scikit-learn": "8/125",
+        "sphinx-doc__sphinx": "11/125",
+        "sympy__sympy": "3/20"
+      },
+      "transfers": [
+        {
+          "source": "psf__requests",
+          "destination": "mwaskom__seaborn",
+          "mass": "1/75"
+        }
+      ],
+      "receiving_group_size": 2
+    }
+  ],
+  "scope": "Arbitrary probability weights on observed groups; can concentrate mass on tiny groups. A pairwise strict reversal has an infimum, not a minimum; tied challenger need not be sole winner beyond threshold."
+}

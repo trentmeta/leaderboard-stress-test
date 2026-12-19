@@ -1,0 +1,1044 @@
+{
+  "status": "tested",
+  "relative_cap": null,
+  "leader": "gemini-3-flash",
+  "baseline_weights": {
+    "apache__druid": "1/60",
+    "apache__lucene": "3/100",
+    "astral-sh__ruff": "7/300",
+    "axios__axios": "1/50",
+    "babel__babel": "1/60",
+    "briannesbitt__carbon": "1/30",
+    "burntsushi__ripgrep": "1/150",
+    "caddyserver__caddy": "7/150",
+    "facebook__docusaurus": "1/60",
+    "faker-ruby__faker": "1/150",
+    "fastlane__fastlane": "7/300",
+    "fluent__fluentd": "1/25",
+    "fmtlib__fmt": "11/300",
+    "gin-gonic__gin": "2/75",
+    "gohugoio__hugo": "7/300",
+    "google__gson": "3/100",
+    "hashicorp__terraform": "1/60",
+    "immutable-js__immutable-js": "1/150",
+    "javaparser__javaparser": "1/150",
+    "jekyll__jekyll": "1/60",
+    "jordansissel__fpm": "1/150",
+    "jqlang__jq": "3/100",
+    "laravel__framework": "13/300",
+    "micropython__micropython": "1/60",
+    "mrdoob__three.js": "1/100",
+    "nlohmann__json": "1/300",
+    "nushell__nushell": "1/60",
+    "php-cs-fixer__php-cs-fixer": "1/30",
+    "phpoffice__phpspreadsheet": "1/30",
+    "preactjs__preact": "17/300",
+    "projectlombok__lombok": "17/300",
+    "prometheus__prometheus": "2/75",
+    "reactivex__rxjava": "1/300",
+    "redis__redis": "1/25",
+    "rubocop__rubocop": "4/75",
+    "sharkdp__bat": "2/75",
+    "tokio-rs__axum": "7/300",
+    "tokio-rs__tokio": "3/100",
+    "uutils__coreutils": "1/60",
+    "valkey-io__valkey": "1/75",
+    "vuejs__core": "1/60"
+  },
+  "nearest_loss_of_unique_lead": {
+    "competitor": "claude-4-6-opus",
+    "minimum_group_gap": "-3/5",
+    "strict_reversal_possible": true,
+    "status": "tie_reachable",
+    "tie_threshold_tv": "3/470",
+    "strict_reversal_infimum_tv": "3/470",
+    "witness_weights": {
+      "apache__druid": "1/60",
+      "apache__lucene": "3/100",
+      "astral-sh__ruff": "7/300",
+      "axios__axios": "1/50",
+      "babel__babel": "13/564",
+      "briannesbitt__carbon": "1/30",
+      "burntsushi__ripgrep": "1/150",
+      "caddyserver__caddy": "7/150",
+      "facebook__docusaurus": "1/60",
+      "faker-ruby__faker": "1/150",
+      "fastlane__fastlane": "7/300",
+      "fluent__fluentd": "1/25",
+      "fmtlib__fmt": "11/300",
+      "gin-gonic__gin": "2/75",
+      "gohugoio__hugo": "7/300",
+      "google__gson": "111/4700",
+      "hashicorp__terraform": "1/60",
+      "immutable-js__immutable-js": "1/150",
+      "javaparser__javaparser": "1/150",
+      "jekyll__jekyll": "1/60",
+      "jordansissel__fpm": "1/150",
+      "jqlang__jq": "3/100",
+      "laravel__framework": "13/300",
+      "micropython__micropython": "1/60",
+      "mrdoob__three.js": "1/100",
+      "nlohmann__json": "1/300",
+      "nushell__nushell": "1/60",
+      "php-cs-fixer__php-cs-fixer": "1/30",
+      "phpoffice__phpspreadsheet": "1/30",
+      "preactjs__preact": "17/300",
+      "projectlombok__lombok": "17/300",
+      "prometheus__prometheus": "2/75",
+      "reactivex__rxjava": "1/300",
+      "redis__redis": "1/25",
+      "rubocop__rubocop": "4/75",
+      "sharkdp__bat": "2/75",
+      "tokio-rs__axum": "7/300",
+      "tokio-rs__tokio": "3/100",
+      "uutils__coreutils": "1/60",
+      "valkey-io__valkey": "1/75",
+      "vuejs__core": "1/60"
+    },
+    "transfers": [
+      {
+        "source": "google__gson",
+        "destination": "babel__babel",
+        "mass": "3/470"
+      }
+    ],
+    "receiving_group_size": 5
+  },
+  "closest_strict_reversal_infimum": {
+    "competitor": "claude-4-6-opus",
+    "minimum_group_gap": "-3/5",
+    "strict_reversal_possible": true,
+    "status": "tie_reachable",
+    "tie_threshold_tv": "3/470",
+    "strict_reversal_infimum_tv": "3/470",
+    "witness_weights": {
+      "apache__druid": "1/60",
+      "apache__lucene": "3/100",
+      "astral-sh__ruff": "7/300",
+      "axios__axios": "1/50",
+      "babel__babel": "13/564",
+      "briannesbitt__carbon": "1/30",
+      "burntsushi__ripgrep": "1/150",
+      "caddyserver__caddy": "7/150",
+      "facebook__docusaurus": "1/60",
+      "faker-ruby__faker": "1/150",
+      "fastlane__fastlane": "7/300",
+      "fluent__fluentd": "1/25",
+      "fmtlib__fmt": "11/300",
+      "gin-gonic__gin": "2/75",
+      "gohugoio__hugo": "7/300",
+      "google__gson": "111/4700",
+      "hashicorp__terraform": "1/60",
+      "immutable-js__immutable-js": "1/150",
+      "javaparser__javaparser": "1/150",
+      "jekyll__jekyll": "1/60",
+      "jordansissel__fpm": "1/150",
+      "jqlang__jq": "3/100",
+      "laravel__framework": "13/300",
+      "micropython__micropython": "1/60",
+      "mrdoob__three.js": "1/100",
+      "nlohmann__json": "1/300",
+      "nushell__nushell": "1/60",
+      "php-cs-fixer__php-cs-fixer": "1/30",
+      "phpoffice__phpspreadsheet": "1/30",
+      "preactjs__preact": "17/300",
+      "projectlombok__lombok": "17/300",
+      "prometheus__prometheus": "2/75",
+      "reactivex__rxjava": "1/300",
+      "redis__redis": "1/25",
+      "rubocop__rubocop": "4/75",
+      "sharkdp__bat": "2/75",
+      "tokio-rs__axum": "7/300",
+      "tokio-rs__tokio": "3/100",
+      "uutils__coreutils": "1/60",
+      "valkey-io__valkey": "1/75",
+      "vuejs__core": "1/60"
+    },
+    "transfers": [
+      {
+        "source": "google__gson",
+        "destination": "babel__babel",
+        "mass": "3/470"
+      }
+    ],
+    "receiving_group_size": 5
+  },
+  "per_competitor": [
+    {
+      "competitor": "claude-4-5-haiku",
+      "minimum_group_gap": "-1/2",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "151/1650",
+      "strict_reversal_infimum_tv": "151/1650",
+      "witness_weights": {
+        "apache__druid": "1/60",
+        "apache__lucene": "0",
+        "astral-sh__ruff": "7/300",
+        "axios__axios": "1/50",
+        "babel__babel": "1/60",
+        "briannesbitt__carbon": "1/30",
+        "burntsushi__ripgrep": "1/150",
+        "caddyserver__caddy": "7/150",
+        "facebook__docusaurus": "1/60",
+        "faker-ruby__faker": "27/275",
+        "fastlane__fastlane": "7/300",
+        "fluent__fluentd": "1/25",
+        "fmtlib__fmt": "11/300",
+        "gin-gonic__gin": "2/75",
+        "gohugoio__hugo": "7/825",
+        "google__gson": "0",
+        "hashicorp__terraform": "0",
+        "immutable-js__immutable-js": "1/150",
+        "javaparser__javaparser": "1/150",
+        "jekyll__jekyll": "1/60",
+        "jordansissel__fpm": "1/150",
+        "jqlang__jq": "3/100",
+        "laravel__framework": "13/300",
+        "micropython__micropython": "1/60",
+        "mrdoob__three.js": "1/100",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "1/60",
+        "php-cs-fixer__php-cs-fixer": "1/30",
+        "phpoffice__phpspreadsheet": "1/30",
+        "preactjs__preact": "17/300",
+        "projectlombok__lombok": "17/300",
+        "prometheus__prometheus": "2/75",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "1/25",
+        "rubocop__rubocop": "4/75",
+        "sharkdp__bat": "2/75",
+        "tokio-rs__axum": "7/300",
+        "tokio-rs__tokio": "3/100",
+        "uutils__coreutils": "1/60",
+        "valkey-io__valkey": "1/75",
+        "vuejs__core": "1/60"
+      },
+      "transfers": [
+        {
+          "source": "google__gson",
+          "destination": "faker-ruby__faker",
+          "mass": "3/100"
+        },
+        {
+          "source": "hashicorp__terraform",
+          "destination": "faker-ruby__faker",
+          "mass": "1/60"
+        },
+        {
+          "source": "apache__lucene",
+          "destination": "faker-ruby__faker",
+          "mass": "3/100"
+        },
+        {
+          "source": "gohugoio__hugo",
+          "destination": "faker-ruby__faker",
+          "mass": "49/3300"
+        }
+      ],
+      "receiving_group_size": 2
+    },
+    {
+      "competitor": "claude-4-5-opus",
+      "minimum_group_gap": "-1/2",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "3/125",
+      "strict_reversal_infimum_tv": "3/125",
+      "witness_weights": {
+        "apache__druid": "1/60",
+        "apache__lucene": "3/500",
+        "astral-sh__ruff": "7/300",
+        "axios__axios": "1/50",
+        "babel__babel": "1/60",
+        "briannesbitt__carbon": "1/30",
+        "burntsushi__ripgrep": "1/150",
+        "caddyserver__caddy": "7/150",
+        "facebook__docusaurus": "1/60",
+        "faker-ruby__faker": "23/750",
+        "fastlane__fastlane": "7/300",
+        "fluent__fluentd": "1/25",
+        "fmtlib__fmt": "11/300",
+        "gin-gonic__gin": "2/75",
+        "gohugoio__hugo": "7/300",
+        "google__gson": "3/100",
+        "hashicorp__terraform": "1/60",
+        "immutable-js__immutable-js": "1/150",
+        "javaparser__javaparser": "1/150",
+        "jekyll__jekyll": "1/60",
+        "jordansissel__fpm": "1/150",
+        "jqlang__jq": "3/100",
+        "laravel__framework": "13/300",
+        "micropython__micropython": "1/60",
+        "mrdoob__three.js": "1/100",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "1/60",
+        "php-cs-fixer__php-cs-fixer": "1/30",
+        "phpoffice__phpspreadsheet": "1/30",
+        "preactjs__preact": "17/300",
+        "projectlombok__lombok": "17/300",
+        "prometheus__prometheus": "2/75",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "1/25",
+        "rubocop__rubocop": "4/75",
+        "sharkdp__bat": "2/75",
+        "tokio-rs__axum": "7/300",
+        "tokio-rs__tokio": "3/100",
+        "uutils__coreutils": "1/60",
+        "valkey-io__valkey": "1/75",
+        "vuejs__core": "1/60"
+      },
+      "transfers": [
+        {
+          "source": "apache__lucene",
+          "destination": "faker-ruby__faker",
+          "mass": "3/125"
+        }
+      ],
+      "receiving_group_size": 2
+    },
+    {
+      "competitor": "claude-4-5-sonnet",
+      "minimum_group_gap": "-1/2",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "67/900",
+      "strict_reversal_infimum_tv": "67/900",
+      "witness_weights": {
+        "apache__druid": "1/60",
+        "apache__lucene": "3/100",
+        "astral-sh__ruff": "7/300",
+        "axios__axios": "1/50",
+        "babel__babel": "1/60",
+        "briannesbitt__carbon": "1/30",
+        "burntsushi__ripgrep": "1/150",
+        "caddyserver__caddy": "7/150",
+        "facebook__docusaurus": "1/60",
+        "faker-ruby__faker": "73/900",
+        "fastlane__fastlane": "7/300",
+        "fluent__fluentd": "1/25",
+        "fmtlib__fmt": "0",
+        "gin-gonic__gin": "0",
+        "gohugoio__hugo": "7/300",
+        "google__gson": "3/100",
+        "hashicorp__terraform": "1/60",
+        "immutable-js__immutable-js": "1/150",
+        "javaparser__javaparser": "1/150",
+        "jekyll__jekyll": "1/60",
+        "jordansissel__fpm": "1/150",
+        "jqlang__jq": "3/100",
+        "laravel__framework": "13/300",
+        "micropython__micropython": "1/60",
+        "mrdoob__three.js": "1/100",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "1/60",
+        "php-cs-fixer__php-cs-fixer": "1/30",
+        "phpoffice__phpspreadsheet": "1/30",
+        "preactjs__preact": "17/300",
+        "projectlombok__lombok": "17/300",
+        "prometheus__prometheus": "2/75",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "1/25",
+        "rubocop__rubocop": "19/450",
+        "sharkdp__bat": "2/75",
+        "tokio-rs__axum": "7/300",
+        "tokio-rs__tokio": "3/100",
+        "uutils__coreutils": "1/60",
+        "valkey-io__valkey": "1/75",
+        "vuejs__core": "1/60"
+      },
+      "transfers": [
+        {
+          "source": "fmtlib__fmt",
+          "destination": "faker-ruby__faker",
+          "mass": "11/300"
+        },
+        {
+          "source": "gin-gonic__gin",
+          "destination": "faker-ruby__faker",
+          "mass": "2/75"
+        },
+        {
+          "source": "rubocop__rubocop",
+          "destination": "faker-ruby__faker",
+          "mass": "1/90"
+        }
+      ],
+      "receiving_group_size": 2
+    },
+    {
+      "competitor": "claude-4-6-opus",
+      "minimum_group_gap": "-3/5",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "3/470",
+      "strict_reversal_infimum_tv": "3/470",
+      "witness_weights": {
+        "apache__druid": "1/60",
+        "apache__lucene": "3/100",
+        "astral-sh__ruff": "7/300",
+        "axios__axios": "1/50",
+        "babel__babel": "13/564",
+        "briannesbitt__carbon": "1/30",
+        "burntsushi__ripgrep": "1/150",
+        "caddyserver__caddy": "7/150",
+        "facebook__docusaurus": "1/60",
+        "faker-ruby__faker": "1/150",
+        "fastlane__fastlane": "7/300",
+        "fluent__fluentd": "1/25",
+        "fmtlib__fmt": "11/300",
+        "gin-gonic__gin": "2/75",
+        "gohugoio__hugo": "7/300",
+        "google__gson": "111/4700",
+        "hashicorp__terraform": "1/60",
+        "immutable-js__immutable-js": "1/150",
+        "javaparser__javaparser": "1/150",
+        "jekyll__jekyll": "1/60",
+        "jordansissel__fpm": "1/150",
+        "jqlang__jq": "3/100",
+        "laravel__framework": "13/300",
+        "micropython__micropython": "1/60",
+        "mrdoob__three.js": "1/100",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "1/60",
+        "php-cs-fixer__php-cs-fixer": "1/30",
+        "phpoffice__phpspreadsheet": "1/30",
+        "preactjs__preact": "17/300",
+        "projectlombok__lombok": "17/300",
+        "prometheus__prometheus": "2/75",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "1/25",
+        "rubocop__rubocop": "4/75",
+        "sharkdp__bat": "2/75",
+        "tokio-rs__axum": "7/300",
+        "tokio-rs__tokio": "3/100",
+        "uutils__coreutils": "1/60",
+        "valkey-io__valkey": "1/75",
+        "vuejs__core": "1/60"
+      },
+      "transfers": [
+        {
+          "source": "google__gson",
+          "destination": "babel__babel",
+          "mass": "3/470"
+        }
+      ],
+      "receiving_group_size": 5
+    },
+    {
+      "competitor": "deepseek-3-2",
+      "minimum_group_gap": "-1/3",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "107/600",
+      "strict_reversal_infimum_tv": "107/600",
+      "witness_weights": {
+        "apache__druid": "0",
+        "apache__lucene": "0",
+        "astral-sh__ruff": "7/300",
+        "axios__axios": "1/50",
+        "babel__babel": "1/60",
+        "briannesbitt__carbon": "1/30",
+        "burntsushi__ripgrep": "0",
+        "caddyserver__caddy": "7/150",
+        "facebook__docusaurus": "1/60",
+        "faker-ruby__faker": "1/150",
+        "fastlane__fastlane": "7/300",
+        "fluent__fluentd": "1/25",
+        "fmtlib__fmt": "11/300",
+        "gin-gonic__gin": "0",
+        "gohugoio__hugo": "7/300",
+        "google__gson": "0",
+        "hashicorp__terraform": "1/60",
+        "immutable-js__immutable-js": "1/150",
+        "javaparser__javaparser": "1/150",
+        "jekyll__jekyll": "1/60",
+        "jordansissel__fpm": "0",
+        "jqlang__jq": "3/100",
+        "laravel__framework": "13/300",
+        "micropython__micropython": "0",
+        "mrdoob__three.js": "113/600",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "1/60",
+        "php-cs-fixer__php-cs-fixer": "1/30",
+        "phpoffice__phpspreadsheet": "1/30",
+        "preactjs__preact": "17/300",
+        "projectlombok__lombok": "17/300",
+        "prometheus__prometheus": "2/75",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "1/25",
+        "rubocop__rubocop": "4/75",
+        "sharkdp__bat": "0",
+        "tokio-rs__axum": "7/300",
+        "tokio-rs__tokio": "17/600",
+        "uutils__coreutils": "0",
+        "valkey-io__valkey": "1/75",
+        "vuejs__core": "1/60"
+      },
+      "transfers": [
+        {
+          "source": "burntsushi__ripgrep",
+          "destination": "mrdoob__three.js",
+          "mass": "1/150"
+        },
+        {
+          "source": "apache__druid",
+          "destination": "mrdoob__three.js",
+          "mass": "1/60"
+        },
+        {
+          "source": "jordansissel__fpm",
+          "destination": "mrdoob__three.js",
+          "mass": "1/150"
+        },
+        {
+          "source": "google__gson",
+          "destination": "mrdoob__three.js",
+          "mass": "3/100"
+        },
+        {
+          "source": "micropython__micropython",
+          "destination": "mrdoob__three.js",
+          "mass": "1/60"
+        },
+        {
+          "source": "uutils__coreutils",
+          "destination": "mrdoob__three.js",
+          "mass": "1/60"
+        },
+        {
+          "source": "gin-gonic__gin",
+          "destination": "mrdoob__three.js",
+          "mass": "2/75"
+        },
+        {
+          "source": "sharkdp__bat",
+          "destination": "mrdoob__three.js",
+          "mass": "2/75"
+        },
+        {
+          "source": "apache__lucene",
+          "destination": "mrdoob__three.js",
+          "mass": "3/100"
+        },
+        {
+          "source": "tokio-rs__tokio",
+          "destination": "mrdoob__three.js",
+          "mass": "1/600"
+        }
+      ],
+      "receiving_group_size": 3
+    },
+    {
+      "competitor": "gemini-3-pro",
+      "minimum_group_gap": "-1/5",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "3/40",
+      "strict_reversal_infimum_tv": "3/40",
+      "witness_weights": {
+        "apache__druid": "11/120",
+        "apache__lucene": "0",
+        "astral-sh__ruff": "7/300",
+        "axios__axios": "1/50",
+        "babel__babel": "1/60",
+        "briannesbitt__carbon": "1/30",
+        "burntsushi__ripgrep": "0",
+        "caddyserver__caddy": "7/150",
+        "facebook__docusaurus": "1/60",
+        "faker-ruby__faker": "1/150",
+        "fastlane__fastlane": "7/300",
+        "fluent__fluentd": "1/25",
+        "fmtlib__fmt": "11/300",
+        "gin-gonic__gin": "2/75",
+        "gohugoio__hugo": "7/300",
+        "google__gson": "0",
+        "hashicorp__terraform": "1/60",
+        "immutable-js__immutable-js": "1/150",
+        "javaparser__javaparser": "1/150",
+        "jekyll__jekyll": "1/60",
+        "jordansissel__fpm": "1/150",
+        "jqlang__jq": "3/100",
+        "laravel__framework": "13/300",
+        "micropython__micropython": "1/120",
+        "mrdoob__three.js": "1/100",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "1/60",
+        "php-cs-fixer__php-cs-fixer": "1/30",
+        "phpoffice__phpspreadsheet": "1/30",
+        "preactjs__preact": "17/300",
+        "projectlombok__lombok": "17/300",
+        "prometheus__prometheus": "2/75",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "1/25",
+        "rubocop__rubocop": "4/75",
+        "sharkdp__bat": "2/75",
+        "tokio-rs__axum": "7/300",
+        "tokio-rs__tokio": "3/100",
+        "uutils__coreutils": "1/60",
+        "valkey-io__valkey": "1/75",
+        "vuejs__core": "1/60"
+      },
+      "transfers": [
+        {
+          "source": "burntsushi__ripgrep",
+          "destination": "apache__druid",
+          "mass": "1/150"
+        },
+        {
+          "source": "google__gson",
+          "destination": "apache__druid",
+          "mass": "3/100"
+        },
+        {
+          "source": "apache__lucene",
+          "destination": "apache__druid",
+          "mass": "3/100"
+        },
+        {
+          "source": "micropython__micropython",
+          "destination": "apache__druid",
+          "mass": "1/120"
+        }
+      ],
+      "receiving_group_size": 5
+    },
+    {
+      "competitor": "glm-5",
+      "minimum_group_gap": "-2/5",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "23/620",
+      "strict_reversal_infimum_tv": "23/620",
+      "witness_weights": {
+        "apache__druid": "1/60",
+        "apache__lucene": "3/100",
+        "astral-sh__ruff": "7/300",
+        "axios__axios": "1/50",
+        "babel__babel": "5/93",
+        "briannesbitt__carbon": "1/30",
+        "burntsushi__ripgrep": "1/150",
+        "caddyserver__caddy": "7/150",
+        "facebook__docusaurus": "1/60",
+        "faker-ruby__faker": "1/150",
+        "fastlane__fastlane": "7/300",
+        "fluent__fluentd": "1/25",
+        "fmtlib__fmt": "11/300",
+        "gin-gonic__gin": "2/75",
+        "gohugoio__hugo": "7/300",
+        "google__gson": "3/100",
+        "hashicorp__terraform": "1/60",
+        "immutable-js__immutable-js": "1/150",
+        "javaparser__javaparser": "1/150",
+        "jekyll__jekyll": "1/60",
+        "jordansissel__fpm": "1/150",
+        "jqlang__jq": "3/100",
+        "laravel__framework": "13/300",
+        "micropython__micropython": "1/60",
+        "mrdoob__three.js": "1/100",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "1/60",
+        "php-cs-fixer__php-cs-fixer": "1/30",
+        "phpoffice__phpspreadsheet": "1/30",
+        "preactjs__preact": "17/300",
+        "projectlombok__lombok": "17/300",
+        "prometheus__prometheus": "2/75",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "1/25",
+        "rubocop__rubocop": "4/75",
+        "sharkdp__bat": "2/155",
+        "tokio-rs__axum": "0",
+        "tokio-rs__tokio": "3/100",
+        "uutils__coreutils": "1/60",
+        "valkey-io__valkey": "1/75",
+        "vuejs__core": "1/60"
+      },
+      "transfers": [
+        {
+          "source": "tokio-rs__axum",
+          "destination": "babel__babel",
+          "mass": "7/300"
+        },
+        {
+          "source": "sharkdp__bat",
+          "destination": "babel__babel",
+          "mass": "32/2325"
+        }
+      ],
+      "receiving_group_size": 5
+    },
+    {
+      "competitor": "gpt-5-2-high",
+      "minimum_group_gap": "-1/5",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "41/510",
+      "strict_reversal_infimum_tv": "41/510",
+      "witness_weights": {
+        "apache__druid": "1/60",
+        "apache__lucene": "3/100",
+        "astral-sh__ruff": "7/300",
+        "axios__axios": "1/50",
+        "babel__babel": "33/340",
+        "briannesbitt__carbon": "1/30",
+        "burntsushi__ripgrep": "1/150",
+        "caddyserver__caddy": "7/150",
+        "facebook__docusaurus": "1/60",
+        "faker-ruby__faker": "1/150",
+        "fastlane__fastlane": "49/5100",
+        "fluent__fluentd": "1/25",
+        "fmtlib__fmt": "0",
+        "gin-gonic__gin": "2/75",
+        "gohugoio__hugo": "7/300",
+        "google__gson": "0",
+        "hashicorp__terraform": "1/60",
+        "immutable-js__immutable-js": "1/150",
+        "javaparser__javaparser": "1/150",
+        "jekyll__jekyll": "1/60",
+        "jordansissel__fpm": "1/150",
+        "jqlang__jq": "3/100",
+        "laravel__framework": "13/300",
+        "micropython__micropython": "1/60",
+        "mrdoob__three.js": "1/100",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "1/60",
+        "php-cs-fixer__php-cs-fixer": "1/30",
+        "phpoffice__phpspreadsheet": "1/30",
+        "preactjs__preact": "17/300",
+        "projectlombok__lombok": "17/300",
+        "prometheus__prometheus": "2/75",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "1/25",
+        "rubocop__rubocop": "4/75",
+        "sharkdp__bat": "2/75",
+        "tokio-rs__axum": "7/300",
+        "tokio-rs__tokio": "3/100",
+        "uutils__coreutils": "1/60",
+        "valkey-io__valkey": "1/75",
+        "vuejs__core": "1/60"
+      },
+      "transfers": [
+        {
+          "source": "google__gson",
+          "destination": "babel__babel",
+          "mass": "3/100"
+        },
+        {
+          "source": "fmtlib__fmt",
+          "destination": "babel__babel",
+          "mass": "11/300"
+        },
+        {
+          "source": "fastlane__fastlane",
+          "destination": "babel__babel",
+          "mass": "7/510"
+        }
+      ],
+      "receiving_group_size": 5
+    },
+    {
+      "competitor": "gpt-5-mini",
+      "minimum_group_gap": "0",
+      "strict_reversal_possible": false,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "97/100",
+      "strict_reversal_infimum_tv": null,
+      "witness_weights": {
+        "apache__druid": "0",
+        "apache__lucene": "0",
+        "astral-sh__ruff": "0",
+        "axios__axios": "0",
+        "babel__babel": "0",
+        "briannesbitt__carbon": "0",
+        "burntsushi__ripgrep": "0",
+        "caddyserver__caddy": "0",
+        "facebook__docusaurus": "0",
+        "faker-ruby__faker": "0",
+        "fastlane__fastlane": "0",
+        "fluent__fluentd": "0",
+        "fmtlib__fmt": "0",
+        "gin-gonic__gin": "0",
+        "gohugoio__hugo": "0",
+        "google__gson": "0",
+        "hashicorp__terraform": "0",
+        "immutable-js__immutable-js": "0",
+        "javaparser__javaparser": "293/300",
+        "jekyll__jekyll": "0",
+        "jordansissel__fpm": "1/150",
+        "jqlang__jq": "0",
+        "laravel__framework": "0",
+        "micropython__micropython": "0",
+        "mrdoob__three.js": "1/100",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "0",
+        "php-cs-fixer__php-cs-fixer": "0",
+        "phpoffice__phpspreadsheet": "0",
+        "preactjs__preact": "0",
+        "projectlombok__lombok": "0",
+        "prometheus__prometheus": "0",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "0",
+        "rubocop__rubocop": "0",
+        "sharkdp__bat": "0",
+        "tokio-rs__axum": "0",
+        "tokio-rs__tokio": "0",
+        "uutils__coreutils": "0",
+        "valkey-io__valkey": "0",
+        "vuejs__core": "0"
+      },
+      "transfers": [
+        {
+          "source": "burntsushi__ripgrep",
+          "destination": "javaparser__javaparser",
+          "mass": "1/150"
+        },
+        {
+          "source": "micropython__micropython",
+          "destination": "javaparser__javaparser",
+          "mass": "1/60"
+        },
+        {
+          "source": "sharkdp__bat",
+          "destination": "javaparser__javaparser",
+          "mass": "2/75"
+        },
+        {
+          "source": "apache__druid",
+          "destination": "javaparser__javaparser",
+          "mass": "1/60"
+        },
+        {
+          "source": "google__gson",
+          "destination": "javaparser__javaparser",
+          "mass": "3/100"
+        },
+        {
+          "source": "axios__axios",
+          "destination": "javaparser__javaparser",
+          "mass": "1/50"
+        },
+        {
+          "source": "faker-ruby__faker",
+          "destination": "javaparser__javaparser",
+          "mass": "1/150"
+        },
+        {
+          "source": "immutable-js__immutable-js",
+          "destination": "javaparser__javaparser",
+          "mass": "1/150"
+        },
+        {
+          "source": "valkey-io__valkey",
+          "destination": "javaparser__javaparser",
+          "mass": "1/75"
+        },
+        {
+          "source": "fmtlib__fmt",
+          "destination": "javaparser__javaparser",
+          "mass": "11/300"
+        },
+        {
+          "source": "rubocop__rubocop",
+          "destination": "javaparser__javaparser",
+          "mass": "4/75"
+        },
+        {
+          "source": "gohugoio__hugo",
+          "destination": "javaparser__javaparser",
+          "mass": "7/300"
+        },
+        {
+          "source": "projectlombok__lombok",
+          "destination": "javaparser__javaparser",
+          "mass": "17/300"
+        },
+        {
+          "source": "hashicorp__terraform",
+          "destination": "javaparser__javaparser",
+          "mass": "1/60"
+        },
+        {
+          "source": "phpoffice__phpspreadsheet",
+          "destination": "javaparser__javaparser",
+          "mass": "1/30"
+        },
+        {
+          "source": "uutils__coreutils",
+          "destination": "javaparser__javaparser",
+          "mass": "1/60"
+        },
+        {
+          "source": "preactjs__preact",
+          "destination": "javaparser__javaparser",
+          "mass": "17/300"
+        },
+        {
+          "source": "apache__lucene",
+          "destination": "javaparser__javaparser",
+          "mass": "3/100"
+        },
+        {
+          "source": "fluent__fluentd",
+          "destination": "javaparser__javaparser",
+          "mass": "1/25"
+        },
+        {
+          "source": "jqlang__jq",
+          "destination": "javaparser__javaparser",
+          "mass": "3/100"
+        },
+        {
+          "source": "redis__redis",
+          "destination": "javaparser__javaparser",
+          "mass": "1/25"
+        },
+        {
+          "source": "astral-sh__ruff",
+          "destination": "javaparser__javaparser",
+          "mass": "7/300"
+        },
+        {
+          "source": "tokio-rs__axum",
+          "destination": "javaparser__javaparser",
+          "mass": "7/300"
+        },
+        {
+          "source": "gin-gonic__gin",
+          "destination": "javaparser__javaparser",
+          "mass": "2/75"
+        },
+        {
+          "source": "prometheus__prometheus",
+          "destination": "javaparser__javaparser",
+          "mass": "2/75"
+        },
+        {
+          "source": "laravel__framework",
+          "destination": "javaparser__javaparser",
+          "mass": "13/300"
+        },
+        {
+          "source": "caddyserver__caddy",
+          "destination": "javaparser__javaparser",
+          "mass": "7/150"
+        },
+        {
+          "source": "babel__babel",
+          "destination": "javaparser__javaparser",
+          "mass": "1/60"
+        },
+        {
+          "source": "facebook__docusaurus",
+          "destination": "javaparser__javaparser",
+          "mass": "1/60"
+        },
+        {
+          "source": "jekyll__jekyll",
+          "destination": "javaparser__javaparser",
+          "mass": "1/60"
+        },
+        {
+          "source": "nushell__nushell",
+          "destination": "javaparser__javaparser",
+          "mass": "1/60"
+        },
+        {
+          "source": "vuejs__core",
+          "destination": "javaparser__javaparser",
+          "mass": "1/60"
+        },
+        {
+          "source": "fastlane__fastlane",
+          "destination": "javaparser__javaparser",
+          "mass": "7/300"
+        },
+        {
+          "source": "tokio-rs__tokio",
+          "destination": "javaparser__javaparser",
+          "mass": "3/100"
+        },
+        {
+          "source": "briannesbitt__carbon",
+          "destination": "javaparser__javaparser",
+          "mass": "1/30"
+        },
+        {
+          "source": "php-cs-fixer__php-cs-fixer",
+          "destination": "javaparser__javaparser",
+          "mass": "1/30"
+        }
+      ],
+      "receiving_group_size": 2
+    },
+    {
+      "competitor": "kimi-k2-5",
+      "minimum_group_gap": "-1/2",
+      "strict_reversal_possible": true,
+      "status": "tie_reachable",
+      "tie_threshold_tv": "43/750",
+      "strict_reversal_infimum_tv": "43/750",
+      "witness_weights": {
+        "apache__druid": "0",
+        "apache__lucene": "3/100",
+        "astral-sh__ruff": "7/300",
+        "axios__axios": "1/50",
+        "babel__babel": "1/60",
+        "briannesbitt__carbon": "1/30",
+        "burntsushi__ripgrep": "1/150",
+        "caddyserver__caddy": "7/150",
+        "facebook__docusaurus": "1/60",
+        "faker-ruby__faker": "8/125",
+        "fastlane__fastlane": "7/300",
+        "fluent__fluentd": "1/25",
+        "fmtlib__fmt": "11/300",
+        "gin-gonic__gin": "2/75",
+        "gohugoio__hugo": "7/300",
+        "google__gson": "2/125",
+        "hashicorp__terraform": "1/60",
+        "immutable-js__immutable-js": "1/150",
+        "javaparser__javaparser": "1/150",
+        "jekyll__jekyll": "1/60",
+        "jordansissel__fpm": "1/150",
+        "jqlang__jq": "3/100",
+        "laravel__framework": "13/300",
+        "micropython__micropython": "1/60",
+        "mrdoob__three.js": "1/100",
+        "nlohmann__json": "1/300",
+        "nushell__nushell": "1/60",
+        "php-cs-fixer__php-cs-fixer": "1/30",
+        "phpoffice__phpspreadsheet": "1/30",
+        "preactjs__preact": "17/300",
+        "projectlombok__lombok": "17/300",
+        "prometheus__prometheus": "2/75",
+        "reactivex__rxjava": "1/300",
+        "redis__redis": "1/25",
+        "rubocop__rubocop": "4/75",
+        "sharkdp__bat": "0",
+        "tokio-rs__axum": "7/300",
+        "tokio-rs__tokio": "3/100",
+        "uutils__coreutils": "1/60",
+        "valkey-io__valkey": "1/75",
+        "vuejs__core": "1/60"
+      },
+      "transfers": [
+        {
+          "source": "apache__druid",
+          "destination": "faker-ruby__faker",
+          "mass": "1/60"
+        },
+        {
+          "source": "sharkdp__bat",
+          "destination": "faker-ruby__faker",
+          "mass": "2/75"
+        },
+        {
+          "source": "google__gson",
+          "destination": "faker-ruby__faker",
+          "mass": "7/500"
+        }
+      ],
+      "receiving_group_size": 2
+    }
+  ],
+  "scope": "Arbitrary probability weights on observed groups; can concentrate mass on tiny groups. A pairwise strict reversal has an infimum, not a minimum; tied challenger need not be sole winner beyond threshold."
+}

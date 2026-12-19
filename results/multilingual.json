@@ -1,0 +1,278 @@
+{
+  "status": "tested",
+  "instances": 300,
+  "groups": 41,
+  "models": [
+    "claude-4-5-haiku",
+    "claude-4-5-opus",
+    "claude-4-5-sonnet",
+    "claude-4-6-opus",
+    "deepseek-3-2",
+    "gemini-3-flash",
+    "gemini-3-pro",
+    "glm-5",
+    "gpt-5-2-high",
+    "gpt-5-mini",
+    "kimi-k2-5"
+  ],
+  "max_delete": 2,
+  "methods": {
+    "task_weighted": {
+      "baseline": {
+        "leaders": [
+          "gemini-3-flash"
+        ],
+        "scores": {
+          "claude-4-5-haiku": {
+            "score": "97/150",
+            "rank": 9
+          },
+          "claude-4-5-opus": {
+            "score": "53/75",
+            "rank": 3
+          },
+          "claude-4-5-sonnet": {
+            "score": "67/100",
+            "rank": 7
+          },
+          "claude-4-6-opus": {
+            "score": "18/25",
+            "rank": 2
+          },
+          "deepseek-3-2": {
+            "score": "59/100",
+            "rank": 10
+          },
+          "gemini-3-flash": {
+            "score": "109/150",
+            "rank": 1
+          },
+          "gemini-3-pro": {
+            "score": "103/150",
+            "rank": 5
+          },
+          "glm-5": {
+            "score": "209/300",
+            "rank": 4
+          },
+          "gpt-5-2-high": {
+            "score": "2/3",
+            "rank": 8
+          },
+          "gpt-5-mini": {
+            "score": "119/300",
+            "rank": 11
+          },
+          "kimi-k2-5": {
+            "score": "101/150",
+            "rank": 6
+          }
+        }
+      },
+      "deletion_levels": [
+        {
+          "deletions": 0,
+          "status": "tested",
+          "counts": {
+            "tested": 1,
+            "unique_flip": 0,
+            "tie": 0,
+            "unique_preserved": 1,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": null,
+            "tie": null,
+            "unique_after_baseline_tie": null
+          }
+        },
+        {
+          "deletions": 1,
+          "status": "tested",
+          "counts": {
+            "tested": 41,
+            "unique_flip": 2,
+            "tie": 2,
+            "unique_preserved": 37,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": {
+              "removed": [
+                "fmtlib__fmt"
+              ],
+              "leaders": [
+                "claude-4-6-opus"
+              ]
+            },
+            "tie": {
+              "removed": [
+                "apache__lucene"
+              ],
+              "leaders": [
+                "claude-4-6-opus",
+                "gemini-3-flash"
+              ]
+            },
+            "unique_after_baseline_tie": null
+          }
+        },
+        {
+          "deletions": 2,
+          "status": "tested",
+          "counts": {
+            "tested": 820,
+            "unique_flip": 88,
+            "tie": 68,
+            "unique_preserved": 664,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": {
+              "removed": [
+                "apache__druid",
+                "fmtlib__fmt"
+              ],
+              "leaders": [
+                "claude-4-6-opus"
+              ]
+            },
+            "tie": {
+              "removed": [
+                "apache__druid",
+                "apache__lucene"
+              ],
+              "leaders": [
+                "claude-4-6-opus",
+                "gemini-3-flash"
+              ]
+            },
+            "unique_after_baseline_tie": null
+          }
+        }
+      ],
+      "minimum_unique_flip_deletions": 1,
+      "unique_flip_defined": true
+    },
+    "equal_group": {
+      "baseline": {
+        "leaders": [
+          "claude-4-6-opus"
+        ],
+        "scores": {
+          "claude-4-5-haiku": {
+            "score": "336848779/502341840",
+            "rank": 9
+          },
+          "claude-4-5-opus": {
+            "score": "370621441/502341840",
+            "rank": 3
+          },
+          "claude-4-5-sonnet": {
+            "score": "351686459/502341840",
+            "rank": 5
+          },
+          "claude-4-6-opus": {
+            "score": "75167893/100468368",
+            "rank": 1
+          },
+          "deepseek-3-2": {
+            "score": "41919737/71763120",
+            "rank": 10
+          },
+          "gemini-3-flash": {
+            "score": "53237069/71763120",
+            "rank": 2
+          },
+          "gemini-3-pro": {
+            "score": "348572713/502341840",
+            "rank": 6
+          },
+          "glm-5": {
+            "score": "119788381/167447280",
+            "rank": 4
+          },
+          "gpt-5-2-high": {
+            "score": "340616849/502341840",
+            "rank": 8
+          },
+          "gpt-5-mini": {
+            "score": "105650803/251170920",
+            "rank": 11
+          },
+          "kimi-k2-5": {
+            "score": "11470505/16744728",
+            "rank": 7
+          }
+        }
+      },
+      "deletion_levels": [
+        {
+          "deletions": 0,
+          "status": "tested",
+          "counts": {
+            "tested": 1,
+            "unique_flip": 0,
+            "tie": 0,
+            "unique_preserved": 1,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": null,
+            "tie": null,
+            "unique_after_baseline_tie": null
+          }
+        },
+        {
+          "deletions": 1,
+          "status": "tested",
+          "counts": {
+            "tested": 41,
+            "unique_flip": 4,
+            "tie": 0,
+            "unique_preserved": 37,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": {
+              "removed": [
+                "astral-sh__ruff"
+              ],
+              "leaders": [
+                "gemini-3-flash"
+              ]
+            },
+            "tie": null,
+            "unique_after_baseline_tie": null
+          }
+        },
+        {
+          "deletions": 2,
+          "status": "tested",
+          "counts": {
+            "tested": 820,
+            "unique_flip": 139,
+            "tie": 0,
+            "unique_preserved": 681,
+            "unique_after_baseline_tie": null
+          },
+          "witnesses": {
+            "unique_flip": {
+              "removed": [
+                "apache__druid",
+                "astral-sh__ruff"
+              ],
+              "leaders": [
+                "gemini-3-flash"
+              ]
+            },
+            "tie": null,
+            "unique_after_baseline_tie": null
+          }
+        }
+      ],
+      "minimum_unique_flip_deletions": 1,
+      "unique_flip_defined": true
+    }
+  }
+}
